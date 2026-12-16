@@ -31,7 +31,7 @@ The **only shop on the I-25 corridor between Castle Rock and Colorado Springs th
 - **Publish flow:** draft on a branch → open a PR → review the Vercel preview → **human merge** to publish. Never push straight to `main`. DOT/compliance content always gets human review before merge.
 - **URL patterns:** services `/services/<slug>` (DOT lives at `/dot-inspection`); towns `/service-area/<town>`; blog `/blog/<slug>`.
 - **Canonical host:** currently the page canonicals point to non-www while the site serves on **www** — fix this. Set the www domain primary in Vercel (301 the apex), set `metadataBase` to the chosen host, ensure per-page canonicals match.
-- **GA4:** add via `@next/third-parties` → `<GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />` in `app/layout.tsx`; set `NEXT_PUBLIC_GA_ID` in Vercel (Measurement ID from Stephen).
+- **GA4 + Google Ads tag:** `components/GoogleTag.tsx` (loaded in `app/layout.tsx`) and `lib/analytics.ts`. IDs come from Vercel env vars `NEXT_PUBLIC_GA_ID` (G-…), `NEXT_PUBLIC_GOOGLE_ADS_ID` (AW-…) and `NEXT_PUBLIC_GOOGLE_ADS_BOOKING_LABEL`; redeploy after changing them. The booking form fires `generate_lead` (GA4) and the Ads booking conversion only after FormSubmit confirms delivery.
 
 ## SEO conventions
 - Unique `<title>`, meta description, and a single `<h1>` per page (keyword + geo + brand).

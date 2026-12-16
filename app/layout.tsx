@@ -4,6 +4,7 @@ import { display, body, mono } from "@/lib/fonts";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import GoogleTag from "@/components/GoogleTag";
 import { localBusinessSchema } from "@/lib/schema";
 import { SITE } from "@/content/site";
 
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <JsonLd data={localBusinessSchema()} />
+        <GoogleTag />
       </body>
     </html>
   );

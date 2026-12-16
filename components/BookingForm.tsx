@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { SITE } from "@/content/site";
+import { trackBookingRequest } from "@/lib/analytics";
 
 // Reusable request form. Submissions POST to FormSubmit, which emails them to the shop
 // inbox (alias below maps to ironforge80135@gmail.com). FormSubmit's ajax endpoint can
@@ -65,6 +66,8 @@ export default function BookingForm({
       if (res.ok && json && String(json.success) === "true") {
         setStatus("sent");
         form.reset();
+        // Count the conversion only on confirmed delivery, never on a failed send.
+        trackBookingRequest(kind);
         return;
       }
     } catch {
